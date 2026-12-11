@@ -1,0 +1,8 @@
+# Graphical desktop user interface
+customtkinter
+
+# Password encryption and decryption
+cryptography
+
+# Image processing and custom logo display
+Pillow
