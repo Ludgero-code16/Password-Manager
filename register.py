@@ -92,18 +92,18 @@ class RegisterScreen(ctk.CTkFrame):
 
         self.username.pack(pady=(5, 15))
 
-        # Create the master password field.
+        # Create the admin password field.
         self.password = self.create_password_field(
             container,
-            "Master password",
-            "Enter your master password"
+            "Admin password",
+            "Enter your admin password"
         )
 
         # Create the password confirmation field.
         self.confirm_password = self.create_password_field(
             container,
-            "Confirm master password",
-            "Confirm your master password"
+            "Confirm Admin password",
+            "Confirm your Admin password"
         )
 
         # Create the registration button.
@@ -240,12 +240,12 @@ class RegisterScreen(ctk.CTkFrame):
 
             return
 
-        # Enforce a minimum master password length.
+        # Enforce a minimum admin password length.
         if len(password) < 12:
 
             messagebox.showerror(
                 "Registration error",
-                "Master password must contain at least 12 characters."
+                "Admin password must contain at least 12 characters."
             )
 
             return
@@ -264,7 +264,7 @@ class RegisterScreen(ctk.CTkFrame):
         auth_salt = generate_salt()
         encryption_salt = generate_salt()
 
-        # Hash the master password before storing it.
+        # Hash the admin password before storing it.
         password_hash = hash_password(
             password,
             auth_salt
